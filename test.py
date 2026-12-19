@@ -51,10 +51,10 @@ assert json.loads(check(["--format","json",before,before],0)) == []
 check(["--format","csv",before],0,"LIST,ECU,Torque,MAP@0x00001000,")
 check(["--format","html",before],0,"<td>Torque</td>")
 check(["--format","unknown",before],2)
-print(count, "checks passed")
-import json
 demo = json.loads(check(["--format", "json", root / "demo-v1.a2l", root / "demo-v2.a2l"], 0))
 assert len(demo)==8
 assert {s:sum(r["status"]==s for r in demo) for s in ("ADDED","REMOVED","CHANGED")}=={"ADDED":2,"REMOVED":2,"CHANGED":4}
 assert demo[-1]["before"].startswith("VALUE@") and demo[-1]["after"].startswith("MAP@")
+csv_demo = check(["--format", "csv", root / "demo-v1.a2l", root / "demo-v2.a2l"], 0)
+assert csv_demo.splitlines() == (root / "example.csv").read_bytes().splitlines()
 print(count, "checks passed")

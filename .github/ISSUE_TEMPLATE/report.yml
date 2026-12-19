@@ -1,0 +1,30 @@
+name: Report a problem / Zgłoś problem
+description: Help us reproduce a problem using synthetic data only.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Polish welcome. Everything posted here is public.
+        **Never upload real ECU files, customer data, VINs, credentials or proprietary definitions.**
+        Zgłoszenie jest publiczne. Użyj wyłącznie fikcyjnych danych. Nie dodawaj plików klienta.
+  - type: input
+    id: version
+    attributes:
+      label: Version and system / Wersja i system
+      placeholder: v1.0.0-beta.1, Windows 11, desktop
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps / Jak odtworzyć problem
+      description: Prefer demo-v1.a2l and demo-v2.a2l. Podaj kroki na przykładowych plikach.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / Oczekiwany i rzeczywisty wynik
+      description: Remove names and paths from messages. Usuń dane osobowe i ścieżki z komunikatów.
+    validations:
+      required: true
