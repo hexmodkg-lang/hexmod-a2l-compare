@@ -16,13 +16,17 @@ On Windows with .NET Framework 4.x and its C# compiler, use PowerShell:
     .\A2lCompare.exe before.a2l after.a2l
     python test.py .\A2lCompare.exe
 
+Use --format csv, --format json or --format html before the input paths to change the default TSV output. For example:
+
+    dotnet bin/Release/net9.0/A2lCompare.dll --format html before.a2l after.a2l > report.html
+
 Omit the second input for a full inventory. The synthetic example reports Torque in module ECU moving from 0x1000 to 0x1200. Two inputs produce only ADDED, REMOVED and CHANGED rows. Identical inventories produce just the header. Exit codes are 0 for successful inspection and 2 for input or usage errors.
 
 ## Scope
 
 Matches case-sensitive MODULE and CHARACTERISTIC names. Reports the declared kind and unsigned 32-bit ECU address. A renamed item appears as removal and addition. Addresses are not binary offsets. The tool does not evaluate formulas, resolve layouts, check calibration values or establish firmware compatibility.
 
-Use small standalone UTF-8 files (16 MiB maximum) with simple identifiers. External includes, nonzero address extensions, duplicate keys and unsupported names are rejected. This is a structural reader for a subset of A2L, not a full syntax validator. The examples demonstrate that subset only.
+Use small standalone UTF-8 files (64 MiB maximum) with simple identifiers. External includes, nonzero address extensions, duplicate keys and unsupported names are rejected. This is a structural reader for a subset of A2L, not a full syntax validator. The examples demonstrate that subset only.
 
 ## Origin and contributions
 

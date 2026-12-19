@@ -43,4 +43,12 @@ with tempfile.TemporaryDirectory() as folder:
                     text.replace("/end MODULE",item+"/end MODULE"),
                     text.replace("/end CHARACTERISTIC","ECU_ADDRESS_EXTENSION 1 /end CHARACTERISTIC")):
         check(variant(invalid), 2)
+import json
+report = json.loads(check(["--format", "json", before, root / "after.a2l"], 0))
+assert report == [dict(status="CHANGED", module="ECU", characteristic="Torque",
+                       before="MAP@0x00001000", after="MAP@0x00001200")]
+assert json.loads(check(["--format","json",before,before],0)) == []
+check(["--format","csv",before],0,"LIST,ECU,Torque,MAP@0x00001000,")
+check(["--format","html",before],0,"<td>Torque</td>")
+check(["--format","unknown",before],2)
 print(count, "checks passed")
