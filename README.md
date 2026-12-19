@@ -4,9 +4,9 @@
 
 **Which calibration definitions moved between software versions?** Open two standalone A2L files to see added, removed and changed characteristics. All processing stays on your computer.
 
-**[Download Windows beta](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/HexmodA2lCompare.exe)** · [View all 8 differences](example.csv) · [Report a problem](https://github.com/hexmodkg-lang/hexmod-a2l-compare/issues/new?template=report.yml)
+**[Download Windows beta](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.2/HexmodA2lCompare.exe)** · [View all 8 differences](example.csv) · [Report a problem](https://github.com/hexmodkg-lang/hexmod-a2l-compare/issues/new?template=report.yml)
 
-Unsigned executable · [SHA-256 checksum](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)  
+Unsigned executable · [SHA-256 checksum](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.2/SHA256SUMS.txt)  
 Use synthetic examples only. Issues are public.
 
 ![Polish desktop view showing eight differences in the synthetic sample](preview.png)
@@ -24,6 +24,12 @@ Use synthetic examples only. Issues are public.
 | AirMass | — | MAP @ 0x1100 | Added |
 
 The examples use invented addresses. A changed definition alone cannot tell you whether the calibration values changed.
+
+## Find one change
+
+After comparing the demo files, select **Changed** and type **vehicle** in **Module or map**. One of eight rows remains. VehicleSpeed changed from VALUE to MAP at the same address, 0x2C00.
+
+Exports contain only visible rows. To restore all rows, empty the search box and select **All**. The **Clear** button also clears the file selection.
 
 ## Command line
 
