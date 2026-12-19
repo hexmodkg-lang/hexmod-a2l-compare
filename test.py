@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+tool = sys.argv[1:]
+if not tool:
+    raise SystemExit("Pass the executable or dotnet followed by the DLL")
+root = pathlib.Path(__file__).parent
+before = root / "before.a2l"
+text = before.read_text(encoding="utf-8-sig")
+count = 0
+
+
+def check(args, status, expected=""):
+    global count
+    r = subprocess.run(tool + args, capture_output=True, timeout=15)
+    assert r.returncode == status and expected.encode() in r.stdout, (r.stdout, r.stderr)
+    if status:
+        assert not r.stdout
+    count += 1
+    return r.stdout
+
+
+check([], 2)
+check([before], 0, "LIST\tECU\tTorque")
+check([before, root / "after.a2l"], 0, "CHANGED\tECU\tTorque\tMAP@0x00001000\tMAP@0x00001200")
+with tempfile.TemporaryDirectory() as folder:
+    other = pathlib.Path(folder) / "other.a2l"
+    def variant(data):
+        other.write_text(data, encoding="utf-8")
+        return [before, other]
+
+    assert len(check(variant(text.replace("0x1000", "4096")), 0).splitlines()) == 1
+    changed = check(variant(text.replace("Torque", "Pressure")), 0, "REMOVED")
+    assert b"ADDED" in changed
+    check(variant(text.replace(" MAP ", " CURVE ")), 0, "CHANGED")
+    check(variant(text.replace('"Demo"', '"// /end /*"')), 0)
+    item = text[text.index("/begin CHARACTERISTIC"):text.index("/end MODULE")]
+    for invalid in ("", "/*", '/include "example"', text.replace("0x1000","-1"),
+                    text.replace("0x1000","0x100000000"), text.replace("/end MODULE","/end BAD"),
+                    text.replace("/end MODULE",item+"/end MODULE"),
+                    text.replace("/end CHARACTERISTIC","ECU_ADDRESS_EXTENSION 1 /end CHARACTERISTIC")):
+        check(variant(invalid), 2)
+print(count, "checks passed")

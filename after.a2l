@@ -1,0 +1,7 @@
+/begin PROJECT Demo "Synthetic"
+ /begin MODULE ECU ""
+  /begin CHARACTERISTIC Torque "Demo" MAP 0x1200 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+ /end MODULE
+/end PROJECT
+

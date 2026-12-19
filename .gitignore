@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/A2lCompare.cs
+!/Reader.cs
+!/A2lCompare.csproj
+!/before.a2l
+!/after.a2l
+!/README.md
+!/LICENSE
+!/test.py
