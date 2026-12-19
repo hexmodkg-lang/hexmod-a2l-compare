@@ -4,9 +4,9 @@
 
 **Which calibration definitions moved between software versions?** Open two standalone A2L files to see added, removed and changed characteristics. All processing stays on your computer.
 
-**[Download Windows beta](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/HexmodA2lCompare.exe)** · [View all 8 differences](example.csv) · [Report a problem](https://github.com/hexmodkg-lang/hexmod-a2l-compare/issues/new?template=report.yml)
+**[Download Windows beta](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/HexmodA2lCompare.exe)** Â· [View all 8 differences](example.csv) Â· [Report a problem](https://github.com/hexmodkg-lang/hexmod-a2l-compare/issues/new?template=report.yml)
 
-Unsigned executable · [SHA-256 checksum](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)  
+Unsigned executable Â· [SHA-256 checksum](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)  
 Use synthetic examples only. Issues are public.
 
 ![Polish desktop view showing eight differences in the synthetic sample](preview.png)

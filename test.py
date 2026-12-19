@@ -58,3 +58,5 @@ assert demo[-1]["before"].startswith("VALUE@") and demo[-1]["after"].startswith(
 csv_demo = check(["--format", "csv", root / "demo-v1.a2l", root / "demo-v2.a2l"], 0)
 assert csv_demo.splitlines() == (root / "example.csv").read_bytes().splitlines()
 print(count, "checks passed")
+for doc in ("README.md", "README.pl.md", "CONTRIBUTING.md"):
+    assert "\ufffd" not in (root / doc).read_text(encoding="utf-8-sig")

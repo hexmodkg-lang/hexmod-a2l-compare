@@ -4,10 +4,10 @@
 
 Program porÃ³wnuje definicje map wedÅ‚ug nazwy moduÅ‚u i charakterystyki. DziaÅ‚a lokalnie. Nie wymaga pliku BIN.
 
-**[Pobierz wersjê beta dla Windows](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/HexmodA2lCompare.exe)** · [Zobacz wszystkie 8 ró¿nic](example.csv) · [Zg³oœ problem](https://github.com/hexmodkg-lang/hexmod-a2l-compare/issues/new?template=report.yml)
+**[Pobierz wersjÄ™ beta dla Windows](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/HexmodA2lCompare.exe)** Â· [Zobacz wszystkie 8 rÃ³Å¼nic](example.csv) Â· [ZgÅ‚oÅ› problem](https://github.com/hexmodkg-lang/hexmod-a2l-compare/issues/new?template=report.yml)
 
-Plik bez podpisu cyfrowego · [Suma SHA-256](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)  
-Zg³oszenia s¹ publiczne. U¿ywaj tylko fikcyjnych danych.
+Plik bez podpisu cyfrowego Â· [Suma SHA-256](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)  
+ZgÅ‚oszenia sÄ… publiczne. UÅ¼ywaj tylko fikcyjnych danych.
 
 ![Widok przykÅ‚adowego porÃ³wnania](preview.png)
 
