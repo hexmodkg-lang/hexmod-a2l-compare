@@ -1,0 +1,16 @@
+/begin PROJECT Demo "Synthetic examples only"
+ /begin MODULE ECU ""
+  /begin CHARACTERISTIC BoostTarget "Example" MAP 0x1400 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+  /begin CHARACTERISTIC CoolantTemp "Example" MAP 0x1800 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+  /begin CHARACTERISTIC FanSpeed "Example" MAP 0x1C00 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+  /begin CHARACTERISTIC LoadLimit "Example" MAP 0x2400 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+  /begin CHARACTERISTIC Torque "Example" MAP 0x2800 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+  /begin CHARACTERISTIC VehicleSpeed "Example" VALUE 0x2C00 Layout 0 NO_COMPU_METHOD 0 255
+  /end CHARACTERISTIC
+ /end MODULE
+/end PROJECT

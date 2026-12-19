@@ -8,3 +8,13 @@
 !/README.md
 !/LICENSE
 !/test.py
+!/Desktop.cs
+!/build.ps1
+!/CONTRIBUTING.md
+!/README.pl.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/check.yml
+!/preview.png
+!/demo-v1.a2l
+!/demo-v2.a2l

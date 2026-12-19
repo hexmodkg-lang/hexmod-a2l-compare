@@ -1,8 +1,28 @@
 # HEXMOD A2L Compare
 
-Inspect one standalone A2L definition or compare characteristic addresses and types across two versions. Outputs tab-separated text. Files stay local. No firmware or online service required.
+[Polski](README.pl.md) · [Windows releases](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases) · [Contribute](CONTRIBUTING.md) · [Test runs](https://github.com/hexmodkg-lang/hexmod-a2l-compare/actions)
 
-## Try it
+**Which calibration definitions moved between software versions?** Open two standalone A2L files to see added, removed and changed characteristics. All processing stays on your computer.
+
+![Polish desktop view showing eight differences in the synthetic sample](preview.png)
+
+## Try the demo
+
+1. On Windows, run HexmodA2lCompare.exe from Releases or build it with PowerShell using ./build.ps1. The desktop preview requires .NET Framework 4.5 or later. It is unsigned.
+2. Select [demo-v1.a2l](demo-v1.a2l) as the base file. The first view lists all six entries.
+3. Compare it with [demo-v2.a2l](demo-v2.a2l). Expect two additions, two removals and four changes. Export the table to a new HTML, CSV, JSON or TSV file.
+
+| Characteristic | Before | After | Interpretation |
+|---|---|---|---|
+| BoostTarget | MAP @ 0x1400 | MAP @ 0x1500 | Address moved |
+| VehicleSpeed | VALUE @ 0x2C00 | MAP @ 0x2C00 | Type changed at the same address |
+| AirMass | — | MAP @ 0x1100 | Added |
+
+The examples use invented addresses. A changed definition alone cannot tell you whether the calibration values changed.
+
+## Command line
+
+
 
 With .NET 9 SDK and Python 3 for tests, run from this directory:
 
@@ -33,8 +53,3 @@ Use small standalone UTF-8 files (64 MiB maximum) with simple identifiers. Exter
 Derived from the lexer and nested block reader of HEXMOD Oil Fix 0.12.4, source/A2l.cs (October 2026). This standalone command, comparison logic, examples and tests were added in December 2026. No historical public usage is claimed. Distributed under GPL-3.0-or-later. See LICENSE and Reader.cs.
 
 Please include a minimal synthetic example, expected result and tool version with bug reports. Do not upload proprietary definitions, firmware, VINs or customer files. Run test.py before submitting changes.
-
-## Polski
-
-Program wypisuje nazwy, typy i adresy map z jednego pliku A2L lub porównuje dwie wersje definicji. Wynik można zapisać do TSV. Zmiana adresu nie dowodzi zmiany wartości mapy. Przykłady zawierają wyłącznie dane syntetyczne.
-

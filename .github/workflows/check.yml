@@ -1,0 +1,47 @@
+name: Check A2L Compare
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: dotnet build -c Release
+      - run: python test.py dotnet bin/Release/net9.0/A2lCompare.dll
+      - if: runner.os == 'Windows'
+        run: ./build.ps1
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: HexmodA2lCompare-Windows
+          path: HexmodA2lCompare.exe
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: HexmodA2lCompare-Windows
+      - name: Publish tested build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash HexmodA2lCompare.exe -Algorithm SHA256).Hash
+          "$hash  HexmodA2lCompare.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
+          gh release create "$env:GITHUB_REF_NAME" HexmodA2lCompare.exe SHA256SUMS.txt --repo "$env:GITHUB_REPOSITORY" --verify-tag --title "HEXMOD A2L Compare $env:GITHUB_REF_NAME" --notes "Windows desktop preview. Requires .NET Framework 4.5 or later. Unsigned binary. Use demo-v1.a2l and demo-v2.a2l from the source archive." --prerelease

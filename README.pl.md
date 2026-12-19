@@ -1,0 +1,27 @@
+# HEXMOD A2L Compare
+
+[English](README.md) · [Wydania Windows](https://github.com/hexmodkg-lang/hexmod-a2l-compare/releases) · [Współpraca](CONTRIBUTING.md)
+
+Program porównuje definicje map według nazwy modułu i charakterystyki. Działa lokalnie. Nie wymaga pliku BIN.
+
+![Widok przykładowego porównania](preview.png)
+
+## Pierwsze porównanie
+
+1. Uruchom HexmodA2lCompare.exe z wydań lub zbuduj go poleceniem ./build.ps1 w PowerShellu w folderze projektu. Potrzebujesz Windows i .NET Framework 4.5 lub nowszego. Wersja testowa nie ma podpisu cyfrowego.
+2. Kliknij **Plik bazowy** i wybierz demo-v1.a2l. Zobaczysz sześć pozycji.
+3. Kliknij **Porównaj z** i wybierz demo-v2.a2l. Wynik obejmuje dwie dodane mapy, dwie usunięte i cztery zmienione.
+4. Kliknij **Zapisz raport**. Wybierz HTML do przeglądarki, CSV lub TSV do arkusza albo JSON do dalszego przetwarzania. Podaj nową nazwę pliku.
+
+W przykładzie adres BoostTarget przesunął się z 0x1400 na 0x1500. VehicleSpeed zmienił typ z VALUE na MAP przy tym samym adresie. Wszystkie dane są fikcyjne.
+
+## Terminal
+
+Zainstaluj SDK .NET 9 i uruchom w katalogu źródeł
+
+    dotnet build -c Release
+    dotnet bin/Release/net9.0/A2lCompare.dll --format json demo-v1.a2l demo-v2.a2l
+
+## Ograniczenia
+
+Obsługiwany jest podzbiór samodzielnych definicji A2L w UTF-8 do 64 MiB. Wielkość liter ma znaczenie. Zmiana nazwy daje usunięcie i dodanie. Program odrzuca m.in. zewnętrzne /include, powtórzone klucze i niezerowe rozszerzenia adresów. Adres ECU może różnić się od pozycji w pliku BIN. Wynik nie potwierdza zmiany kalibracji ani zgodności oprogramowania.
